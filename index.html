@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>sumii.dev</title>
+
+    <style>
+      :root {
+        --bg1: #fff7fb;
+        --bg2: #f3f7ff;
+        --card: rgba(255, 255, 255, 0.8);
+        --border: rgba(120, 120, 255, 0.25);
+        --text: #1f2330;
+        --muted: #6a6f86;
+        --pink: #ff6fb1;
+        --blue: #6f8bff;
+        --shadow: 0 20px 60px rgba(60, 50, 120, 0.15);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--text);
+        background: radial-gradient(
+            1200px 800px at 15% 10%,
+            rgba(255, 111, 177, 0.25),
+            transparent 55%
+          ),
+          radial-gradient(
+            1200px 800px at 85% 20%,
+            rgba(111, 139, 255, 0.22),
+            transparent 55%
+          ),
+          linear-gradient(180deg, var(--bg1), var(--bg2));
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 820px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        box-shadow: var(--shadow);
+        padding: 28px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sparkles {
+        position: absolute;
+        inset: -80px;
+        background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.6), transparent 35%),
+          radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.5), transparent 40%),
+          radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.4), transparent 35%);
+        opacity: 0.65;
+        pointer-events: none;
+        filter: blur(1px);
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 111, 177, 0.35);
+        background: rgba(255, 111, 177, 0.12);
+        color: #a11459;
+        font-size: 13px;
+        font-weight: 600;
+        user-select: none;
+      }
+
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--blue));
+        box-shadow: 0 0 0 4px rgba(255, 111, 177, 0.15);
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 42px;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.55;
+        max-width: 62ch;
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(111, 139, 255, 0.1);
+        border: 1px solid rgba(111, 139, 255, 0.25);
+        color: rgba(40, 55, 120, 0.95);
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      .divider {
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(120, 120, 255, 0.35),
+          transparent
+        );
+        margin: 22px 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 16px;
+        position: relative;
+        z-index: 2;
+      }
+
+      @media (max-width: 720px) {
+        h1 {
+          font-size: 34px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .panel {
+        border-radius: 18px;
+        border: 1px solid rgba(90, 90, 170, 0.18);
+        background: rgba(255, 255, 255, 0.72);
+        padding: 18px;
+      }
+
+      .panel h2 {
+        font-size: 16px;
+        margin: 0 0 10px;
+        letter-spacing: -0.01em;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        width: 100%;
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 111, 177, 0.25);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 111, 177, 0.18),
+          rgba(111, 139, 255, 0.14)
+        );
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 30px rgba(60, 50, 120, 0.14);
+      }
+
+      .btn small {
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .arrow {
+        font-size: 18px;
+        opacity: 0.8;
+      }
+
+      .footer {
+        margin-top: 16px;
+        text-align: center;
+        color: rgba(90, 95, 115, 0.8);
+        font-size: 13px;
+      }
+
+      .footer strong {
+        color: rgba(45, 50, 70, 1);
+      }
+
+      .note {
+        margin-top: 10px;
+        font-size: 13px;
+        color: rgba(95, 100, 125, 0.92);
+      }
+
+      .note span {
+        font-weight: 700;
+        color: rgba(35, 40, 60, 1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <div class="sparkles"></div>
+
+        <div class="top">
+          <div class="badge"><span class="dot"></span> Hello hi welcome ✨</div>
+        </div>
+
+        <h1>sumii.dev</h1>
+        <p class="subtitle">
+          A tiny little placeholder website while I build the real thing 😌
+          <br />
+          (This page is temporary — I’ll make a proper one myself soon.)
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Next.js / React</span>
+          <span class="pill">Tailwind CSS</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid">
+          <div class="panel">
+            <h2>🌊 Water Calculator</h2>
+            <p>
+              Work in progress! This will be my first web app.
+              <br />
+              For now it’s just the early version.
+            </p>
+
+            <a class="btn" href="https://water.sumii.dev" target="_blank" rel="noopener noreferrer">
+              <div>
+                Open Water Calc <small>(WIP)</small>
+              </div>
+              <div class="arrow">→</div>
+            </a>
+
+            <p class="note">
+              <span>Status:</span> building + improving it step by step 💅
+            </p>
+          </div>
+
+          <div class="panel">
+            <h2>🛠️ About</h2>
+            <p>
+              I’m experimenting, building small apps, and learning as I go.
+              <br /><br />
+              This page is just here so the domain isn’t empty (because empty
+              domains are sad).
+            </p>
+          </div>
+        </div>
+
+        <p class="footer">
+          <strong>sumii.dev</strong> — placeholder mode activated ✨
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
